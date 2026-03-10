@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tic‑Tac‑Toe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="bg">
+      <div class="glow glow--1"></div>
+      <div class="glow glow--2"></div>
+    </div>
+
+    <main class="shell">
+      <header class="header">
+        <div class="brand">
+          <div class="logo" aria-hidden="true">
+            <div class="logo__dot"></div>
+            <div class="logo__dot"></div>
+            <div class="logo__dot"></div>
+          </div>
+          <div class="brand__text">
+            <h1>Tic‑Tac‑Toe</h1>
+            <p class="sub">Modern, snappy, and playable in your browser.</p>
+          </div>
+        </div>
+
+        <section class="status" aria-live="polite">
+          <div class="status__row">
+            <span class="pill" id="modePill">Mode: Two players</span>
+            <span class="pill pill--soft" id="turnPill">Turn: X</span>
+          </div>
+          <div class="status__row status__row--tight">
+            <div class="score">
+              <div class="score__item">
+                <span class="score__label">X</span>
+                <span class="score__value" id="scoreX">0</span>
+              </div>
+              <div class="score__divider" aria-hidden="true"></div>
+              <div class="score__item">
+                <span class="score__label">O</span>
+                <span class="score__value" id="scoreO">0</span>
+              </div>
+              <div class="score__divider" aria-hidden="true"></div>
+              <div class="score__item">
+                <span class="score__label">Draws</span>
+                <span class="score__value" id="scoreD">0</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </header>
+
+      <section class="card">
+        <div class="boardWrap">
+          <div class="board" id="board" role="grid" aria-label="Tic-tac-toe board">
+            <button class="cell" data-i="0" role="gridcell" aria-label="Cell 1"></button>
+            <button class="cell" data-i="1" role="gridcell" aria-label="Cell 2"></button>
+            <button class="cell" data-i="2" role="gridcell" aria-label="Cell 3"></button>
+            <button class="cell" data-i="3" role="gridcell" aria-label="Cell 4"></button>
+            <button class="cell" data-i="4" role="gridcell" aria-label="Cell 5"></button>
+            <button class="cell" data-i="5" role="gridcell" aria-label="Cell 6"></button>
+            <button class="cell" data-i="6" role="gridcell" aria-label="Cell 7"></button>
+            <button class="cell" data-i="7" role="gridcell" aria-label="Cell 8"></button>
+            <button class="cell" data-i="8" role="gridcell" aria-label="Cell 9"></button>
+          </div>
+
+          <div class="boardMeta">
+            <div class="hint" id="hint">
+              Tip: press <kbd>R</kbd> to reset the round, <kbd>M</kbd> to toggle bot mode.
+            </div>
+            <div class="actions">
+              <button class="btn btn--ghost" id="toggleMode" type="button">
+                Toggle bot
+              </button>
+              <button class="btn" id="resetRound" type="button">Reset round</button>
+              <button class="btn btn--danger" id="resetAll" type="button">
+                Reset all
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>Built with Node.js + vanilla JS.</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span>Accessible, keyboard-friendly, and fast.</span>
+      </footer>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
+
